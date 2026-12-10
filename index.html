@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>Marvel Rewind</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Unofficial fan catch-up guide before Avengers: Doomsday and Secret Wars. Character cards with story timelines, family ties, universes and a watch checklist, with a switch that hides spoilers.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Sans+3:wght@400;600&family=Space+Mono&display=swap">
+<style>
+/* layout: masthead with tape counter, tabs, card wall, detail sheet */
+:root{--bg:#eef0f6;--panel:#fff;--fg:#171a2e;--mute:#585d78;--line:#d3d7e5;--accent:#5436c9;--on:#fff;--warn:#9a4a00;
+--d:"Bricolage Grotesque",system-ui,sans-serif;--b:"Source Sans 3",system-ui,sans-serif;--m:"Space Mono",ui-monospace,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10122a;--panel:#1a1d3b;--fg:#eceefb;--mute:#a7abcc;--line:#31355c;--accent:#a996ff;--on:#14102e;--warn:#ffb870;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10122a;--panel:#1a1d3b;--fg:#eceefb;--mute:#a7abcc;--line:#31355c;--accent:#a996ff;--on:#14102e;--warn:#ffb870;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:17px/1.5 var(--b)}
+.wrap{max-width:1080px;margin:auto;padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--d);line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,10vw,5rem);font-weight:800;letter-spacing:-.03em}h1 span{color:var(--accent)}
+header{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+header p{margin:8px 0 0;max-width:46ch;color:var(--mute)}
+.mono{font:12px/1.4 var(--m);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.count b{display:block;font:800 2.6rem/1 var(--d);color:var(--fg);font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:24px 0 16px;border-block:1px solid var(--line);padding-block:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button,input{font:600 15px var(--b);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+button{cursor:pointer}button[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input[type=search]{width:100%;max-width:320px}
+.switch{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer}.switch input{width:20px;height:20px;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:16px}
+.card{display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden;border-radius:10px;font-weight:400}
+.card svg{display:block;width:100%;height:auto}
+.card div{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:1.3rem}.card:hover{border-color:var(--accent)}
+.tag{font:11px var(--m);text-transform:uppercase;color:var(--mute)}.tag.yes{color:var(--accent)}
+dialog{width:min(680px,100% - 24px);max-height:88vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);overflow:auto}
+dialog::backdrop{background:rgb(6 7 20/.7)}
+.hero svg{display:block;width:100%;height:150px}
+.body{padding:20px;display:flex;flex-direction:column;gap:18px}.body h2{font-size:2rem}.body h3{font-size:1.15rem;margin-bottom:6px}.body p{margin:0}
+.hook{font:500 1.3rem/1.3 var(--d)}
+.tape{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--accent);display:flex;flex-direction:column;gap:12px}
+.hidden{border:1px dashed var(--line);border-radius:8px;padding:14px;color:var(--mute)}
+.q{color:var(--warn);font-weight:600}
+.chip{font-size:14px;padding:5px 10px}
+.uni{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.uni p{margin:0}.road{margin:16px 0;max-width:68ch;gap:28px}.road p{margin:6px 0}
+.watch label{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.watch input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+footer{margin-top:40px;color:var(--mute);font-size:14px;max-width:70ch}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
+</style>
+<div class="wrap">
+<header>
+<div><div class="mono">Unofficial fan guide</div><h1>Marvel <span>Rewind</span></h1>
+<p>Everyone you need before the universes collide: where they started, who they love and what's at stake.</p></div>
+<div class="count mono" id="count"></div>
+</header>
+<div class="bar">
+<div class="row" id="tabs"><button data-v="characters">Characters</button><button data-v="road">Story so far</button><button data-v="ideas">Explainers</button><button data-v="theories">Theories</button><button data-v="wars">Secret Wars</button><button data-v="watch">Watch list</button></div>
+<label class="switch"><input type="checkbox" id="spoil"> Show spoilers</label>
+</div>
+<main id="main"></main>
+<footer>Updated December 9, 2026. Doomsday details come from trailers, post-credits scenes and press coverage, and could change when the film opens. Comic history is background, not a prediction. All artwork is original abstract art. This fan project is not affiliated with or endorsed by Marvel, Disney or Sony.</footer>
+</div>
+<dialog id="dlg" aria-label="Character details"></dialog>
+<script>
+// c(id, name, group, firstYear, debut, status, art, hue, safeName, who, hook, curio)
+const C=[];const X={};
+function c(id,name,group,year,debut,dd,art,hue,who,hook,curio,more){const o=Object.assign({id,name,group,year,debut,dd,art,hue,who,hook,curio},more);C.push(o);X[id]=o;}
+
+c("steve","Steve Rogers","Avengers",2011,"Captain America: The First Avenger","yes","rings",215,"A frail volunteer from 1940s Brooklyn who became the first super soldier.","He gave up everything once. What if the thing he finally kept is the problem?","Wood frogs freeze solid for winter and thaw alive. People can't, which is why surviving decades in ice takes a super serum.",{
+story:[["2011","The First Avenger","Takes the serum, fights Hydra, and ends up frozen in the ice."],["2012","The Avengers","Wakes in the modern day and leads the first team."],["2014","The Winter Soldier","Finds Hydra inside S.H.I.E.L.D. and learns Bucky is alive."],["2016","Civil War","Breaks with Tony Stark to protect Bucky."],["2019","Endgame","Lifts Mjolnir, returns the Infinity Stones, then stays in the past with Peggy and hands Sam the shield."]],
+now:"He chose a life with Peggy. Trailers show the couple have a son.",q:"Did Steve's decision to stay in the past help set off the crisis Doom is answering?",
+rel:[["peggy","Partner"],["bucky","Oldest friend"],["sam","Chosen successor"],["thor","Founding teammate"]],comics:"Created by Joe Simon and Jack Kirby in 1941. In 2015's Secret Wars, a version of him is one of many players on Doom's patchwork world."});
+
+c("peggy","Peggy Carter","Avengers",2011,"Captain America: The First Avenger","yes","rings",350,"A British agent who helped build the organisation that became S.H.I.E.L.D.","She never needed a serum.","Thousands of women broke codes in the Second World War, and many stayed silent about it for decades.",{
+story:[["2011","The First Avenger","Meets Steve and loses him to the ice."],["2015–16","Agent Carter","Builds a career in postwar intelligence."],["2019","Endgame","Gets her dance."]],now:"Living with Steve in the past, raising their son.",q:"What does she stand to lose if their timeline has to be undone?",rel:[["steve","Partner"]],comics:"First appeared in the 1960s. In the MCU, a Captain Carter version of her exists on another Earth."});
+
+c("thor","Thor","Avengers",2011,"Thor","yes","bolt",45,"The Asgardian god of thunder, and a founding Avenger.","He has lost his mother, father, brother, home and love. What is left to take?","A lightning channel can reach about 30,000 K, roughly five times the temperature of the Sun's surface.",{
+story:[["2011","Thor","Banished to Earth to learn humility."],["2012","The Avengers","Fights his brother Loki."],["2017","Ragnarok","Meets his sister Hela. Asgard is destroyed."],["2018–19","Infinity War & Endgame","Fails to stop Thanos, falls apart, and finds his way back."],["2022","Love and Thunder","Loses Jane Foster and becomes a father to Love."]],now:"A single parent called back to fight. He is gathering the heroes.",q:"Can Thor lead when he has someone to come home to?",rel:[["loki","Adopted brother"],["steve","Founding teammate"],["hulk","Teammate and sparring partner"],[null,"Love, adopted daughter"]],comics:"Thor entered Marvel comics in 1962. In 2015's Secret Wars, a whole corps of Thors polices Doom's world."});
+
+c("loki","Loki","Multiverse",2011,"Thor","yes","branch",140,"Thor's adopted brother and the god of mischief.","The trickster who wanted a throne finally got one. He can't leave it.","In 1957 Hugh Everett proposed that quantum outcomes all happen, in branches that never meet again. Physicists still argue about it.",{
+story:[["2012","The Avengers","Invades New York."],["2018","Infinity War","The original Loki is killed by Thanos."],["2021","Loki, season 1","A version who escaped in 2012 is caught by the TVA, meets Sylvie, and sees the timeline break open."],["2023","Loki, season 2","Takes the burden of holding every timeline together, becoming the God of Stories."]],now:"At the end of time, holding the branches. Trailer material shows him visiting Steve and Peggy.",q:"If timelines are colliding, what is happening to the one holding them?",rel:[["thor","Adopted brother"],[null,"Sylvie, a variant of himself"],[null,"Mobius, friend at the TVA"]],comics:"Comic Loki has been villain, child, woman and storyteller. The idea that stories are his power comes from there."});
+
+c("sam","Sam Wilson","Avengers",2014,"Captain America: The Winter Soldier","yes","wings",205,"A former pararescue airman who flies with mechanical wings.","No serum. Same shield. Is that enough against Doom?","Albatrosses can cross oceans barely flapping by harvesting energy from wind that changes with height.",{
+story:[["2014","The Winter Soldier","Joins Steve."],["2019","Endgame","Receives the shield."],["2021","The Falcon and the Winter Soldier","Decides to become Captain America."],["2025","Brave New World","Stops a conspiracy that turns President Ross into the Red Hulk."],["2025","Thunderbolts* (end scene)","A dispute is brewing over who may use the Avengers name."]],now:"Captain America, with his own claim to lead the Avengers.",q:"Whose Avengers are the real ones, and does it matter when worlds are ending?",rel:[["steve","Mentor and friend"],["bucky","Partner"]],comics:"Introduced in 1969, one of the first Black superheroes in mainstream American comics."});
+
+c("bucky","Bucky Barnes","New Avengers",2011,"Captain America: The First Avenger","yes","gear",230,"Steve's childhood friend, turned into an assassin against his will.","He spent 70 years as a weapon. Then he ran for office.","Newer prosthetic limbs can send touch signals back to the nerves, so the wearer feels what the hand grips.",{
+story:[["2014","The Winter Soldier","Returns as Hydra's brainwashed assassin."],["2018","Black Panther (end scene)","Wakes in Wakanda, healing."],["2021","The Falcon and the Winter Soldier","Makes amends."],["2025","Thunderbolts*","A US congressman who joins the New Avengers."]],now:"A senior member of the New Avengers.",q:"How does he face a Steve who left?",rel:[["steve","Oldest friend"],["sam","Partner"],["yelena","Teammate"]],comics:"In the comics he carried the Captain America shield himself for a time."});
+
+c("yelena","Yelena Belova","New Avengers",2021,"Black Widow","yes","hourglass",15,"A Widow-trained spy, Natasha Romanoff's younger sister in all but blood.","She mocks the hero pose. Now she has to strike it for real.","Real intelligence work is mostly patience: watching, listening and checking.",{
+story:[["2021","Black Widow","Breaks free of the Red Room."],["2021","Hawkeye","Hunts Clint Barton, then learns the truth about Natasha."],["2025","Thunderbolts*","Pulls a team of misfits together and helps Bob escape the Void."],["2026","Spider-Man: Brand New Day","Helps Peter dig into redacted Damage Control files."]],now:"The heart of the New Avengers: Bucky, John Walker, Ghost, Red Guardian and Bob (Sentry).",q:"Can a team built from rejects hold together against Doom?",rel:[[null,"Natasha, sister"],["bucky","Teammate"],["kate","Rival turned friend"],["peter","Ally"]],comics:"Debuted in 1999 as a rival to Natasha."});
+
+c("hulk","Bruce Banner","Avengers",2008,"The Incredible Hulk","maybe","burst",110,"A physicist whose gamma accident gave him a giant green other self.","He spent years making peace with the Hulk. It took one mind to undo it.","Square-cube law: double a creature's height and its weight grows eightfold while bone strength grows only fourfold.",{
+story:[["2008","The Incredible Hulk","On the run."],["2012–18","Avengers films & Ragnarok","Joins the team, then spends two years as Hulk on Sakaar."],["2019","Endgame","Merges mind and body as Smart Hulk and wields the Stones, injuring his arm."],["2021","Shang-Chi (end scene)","Appears in human form."],["2022","She-Hulk","His blood gives cousin Jen her powers. He brings home a son, Skaar."],["2026","Spider-Man: Brand New Day","Teaching, wearing an inhibitor. Jean Grey breaks it loose and the savage Hulk returns."],["2026","Endgame Encore (new scene)","Doom takes him."]],now:"Collected by Doom. Whether he appears much in Doomsday is unclear.",q:"What does Doom want with the strongest body on Earth?",rel:[["shehulk","Cousin"],["thor","Teammate"],["peter","Mentor in Brand New Day"],[null,"Skaar, son"]],comics:"First appeared in 1962. In his first issue he was grey."});
+
+c("shehulk","Jennifer Walters","Avengers",2022,"She-Hulk: Attorney at Law","no","burst",160,"A lawyer who ends up with Hulk powers and would rather practise law.","The one hero who knows you're watching.","Safe blood transfusion only became possible after Karl Landsteiner found the blood groups around 1901.",{
+story:[["2022","She-Hulk","Gets powers through Bruce's blood, argues superhuman cases, and breaks the fourth wall to rewrite her own finale."]],now:"Practising law. Not announced for Doomsday.",q:"Could someone who can step outside the story matter in Secret Wars?",rel:[["hulk","Cousin"],["wong","Friend of the court"]],comics:"Created in 1980. She was breaking the fourth wall years before Deadpool made it famous."});
+
+c("peter","Peter Parker","Multiverse",2016,"Captain America: Civil War","maybe","web",355,"A New York kid bitten by a spider, now grown up and on his own.","The world forgot him. One handshake started to remember.","Some spider silks are tougher by weight than steel or Kevlar.",{
+story:[["2016–19","Civil War to Far From Home","Becomes Tony Stark's protégé, then is unmasked."],["2021","No Way Home","Meets two other Peters. Aunt May dies. A spell makes everyone forget him."],["2026","Brand New Day","His body mutates and grows organic webbing. He takes a bullet for Jean Grey. Ned begins to remember."]],now:"Alive in New York, slowly less alone. Marvel hasn't confirmed him for Doomsday.",q:"If Strange's spell can crack, what else can?",rel:[[null,"MJ, still without her memories of him"],[null,"Ned, best friend"],["strange","Cast the forgetting spell"],["jean","Saved her life"]],comics:"Created by Stan Lee and Steve Ditko in 1962. His black suit began in the original 1984 Secret Wars."});
+
+c("doom","Doctor Doom","Doom",2025,"The Fantastic Four: First Steps (end scene)","yes","shards",150,"Victor von Doom, ruler of Latveria in the comics, master of both science and sorcery.","He thinks he's the only one who can save everything. The scary part: what if he's right?","Arthur C. Clarke: any sufficiently advanced technology is indistinguishable from magic. Doom refuses to pick one.",{
+story:[["2025","The Fantastic Four: First Steps (end scene)","A cloaked figure kneels before young Franklin Richards."],["2026","VisionQuest (end scene)","Wakes Wanda under Wundagore and claims her power."],["2026","Endgame Encore (new scene)","Takes Bruce Banner."],["2026","Brand New Day re-release","Strange says Doom triggered the incursions and is hunting anyone who could stop them."]],now:"Collecting the most powerful people he can find.",q:"Why does he need their power, and what does he plan to build with it?",rel:[["reed","Rival"],["wanda","Awakened her"],["strange","Hunting him"],["hulk","Captured him"],["marvel","Strange says he has her"]],comics:"First appeared in Fantastic Four #5 (1962). In 2015's Secret Wars, he seizes godlike power and rules Battleworld, built from fragments of dead universes."});
+
+c("reed","Reed Richards","Fantastic Four",2025,"The Fantastic Four: First Steps","yes","orbit",200,"The smartest member of the Fantastic Four, who can stretch his body.","The smartest man alive has one problem he can't calculate: his own son's safety.","Cosmic rays, the team's origin story, are a real obstacle to sending people to Mars.",{
+story:[["2025","The Fantastic Four: First Steps","On Earth-828, leads the family against Galactus, who wants baby Franklin."]],now:"His family has reached the main MCU's universe.",q:"Can science beat a man who also has magic?",rel:[["sue","Wife"],[null,"Franklin, son"],[null,"Johnny Storm, brother-in-law"],[null,"Ben Grimm, best friend"],["doom","Rival"]],comics:"The Fantastic Four launched Marvel's modern era in 1961. Reed and Doom's rivalry begins in college."});
+
+c("sue","Sue Storm","Fantastic Four",2025,"The Fantastic Four: First Steps","yes","orbit",190,"The Invisible Woman, a force-field wielder and the family's anchor.","She moved a planet-eater. Don't test her about her kid.","Physicists have built metamaterial cloaks that steer some microwaves around an object, though nothing like true invisibility.",{
+story:[["2025","The Fantastic Four: First Steps","Pushes Galactus through a portal, dies, and is revived by Franklin."],["2025","End scene","Four years later, finds a masked visitor with her son."]],now:"Protecting a child of enormous power.",q:"What does Doom want with Franklin?",rel:[["reed","Husband"],[null,"Franklin, son"],[null,"Johnny Storm, brother"]],comics:"Franklin's reality-shaping power is central to how the 2015 Secret Wars story ends."});
+
+c("wanda","Wanda Maximoff","Magic",2014,"Captain America: The Winter Soldier (end scene)","maybe","hex",350,"A woman from Sokovia with reality-bending power, the Scarlet Witch.","Doom didn't rescue her. He claimed her.","In the 1960s Edward Lorenz found that tiny changes in starting conditions can transform a weather forecast. We call it chaos.",{
+story:[["2015","Age of Ultron","Loses her twin Pietro and joins the Avengers."],["2016–18","Civil War & Infinity War","Falls in love with Vision, and has to destroy the stone that keeps him alive."],["2021","WandaVision","In grief, creates a town and a family, including sons Billy and Tommy."],["2022","Multiverse of Madness","Uses the Darkhold to hunt for her children, then brings Mount Wundagore down on herself."],["2026","VisionQuest (end scene)","Doom lifts the rubble: her power will be his. She opens her eyes."]],now:"Alive, and in Doom's reach. Her role in Doomsday hasn't been announced.",q:"Would she serve Doom for a chance to have her family back?",rel:[["vision","Partner"],[null,"Billy and Tommy, sons"],[null,"Pietro, twin brother"],["doom","Claims her power"],["agatha","Teacher and enemy"]],comics:"In Avengers: The Children's Crusade, her sons search for her and Doom is tied to her fate. The MCU may go its own way."});
+
+c("vision","Vision","Magic",2015,"Avengers: Age of Ultron","maybe","hex",30,"A synthetic being born from Ultron's design, J.A.R.V.I.S. and an Infinity Stone.","Replace every part of him. Is he still the man she loved?","The Ship of Theseus puzzle asks exactly that, and it is about two thousand years old.",{
+story:[["2015","Age of Ultron","Is born."],["2018","Infinity War","Dies when Thanos takes the Mind Stone."],["2021","WandaVision","A version made by Wanda and a rebuilt White Vision face each other."],["2026","VisionQuest","Searches for who he is and reunites with his sons."]],now:"With Billy and Tommy. Ultron is still out there.",q:"What will he do when he learns Wanda is alive?",rel:[["wanda","Partner"],[null,"Billy and Tommy, sons"],[null,"Ultron, creator"]],comics:"Joined the Avengers in 1968."});
+
+c("strange","Doctor Strange","Magic",2016,"Doctor Strange","yes","eye",265,"A surgeon who lost the use of his hands and became a sorcerer.","He opened a third eye. What can it see that he can't survive?","The tuatara, a New Zealand reptile, has a real light-sensing third eye on top of its head.",{
+story:[["2016","Doctor Strange","Learns from the Ancient One."],["2018–19","Infinity War & Endgame","Sees one winning future in millions and gives up the Time Stone for it."],["2021","No Way Home","Casts the spell that erases Peter."],["2022","Multiverse of Madness","Dreamwalks with the Darkhold, gains a third eye, and leaves with Clea to deal with an incursion."],["2026","Brand New Day re-release","Flees back to the Sanctum and warns Wong. Doom's magic arrives."]],now:"Apparently taken by Doom, though his fate isn't shown.",q:"Is the third-eyed figure serving Doom a controlled Strange? That is fan reading, not confirmed.",rel:[["wong","Closest ally"],["clea","Partner in the fight"],["ancient","Teacher"],["doom","Hunted by him"],["peter","Erased his identity"]],comics:"In 2015's Secret Wars he serves as Doom's sheriff, one of the few who remembers the old universe. A warped eye once marked him as corrupted by dark magic."});
+
+c("clea","Clea","Magic",2022,"Multiverse of Madness (mid-credits)","maybe","eye",300,"A sorceress from the Dark Dimension.","She walked in, blamed him for breaking reality, and he went with her.","About 95% of the universe's energy content is dark matter and dark energy, which we still can't explain.",{
+story:[["2022","Multiverse of Madness","Tells Strange he caused an incursion and asks him to help fix it."]],now:"Unknown since Strange came back alone.",q:"Where is she, and does Doom have her too?",rel:[["strange","Fighting the incursion together"],[null,"Dormammu, uncle in the comics"]],comics:"Dormammu's niece, Strange's student and later wife, and in recent comics Sorcerer Supreme."});
+
+c("wong","Wong","Magic",2016,"Doctor Strange","maybe","eye",25,"The librarian of the mystic arts who became Sorcerer Supreme.","The only one who always answers the door.","The Library of Alexandria likely faded through centuries of neglect and damage more than a single fire.",{
+story:[["2016","Doctor Strange","Guards the library."],["2021","Shang-Chi","Takes an interest in the Ten Rings."],["2022","She-Hulk","Visits court."],["2026","Brand New Day re-release","Is with Strange when Doom arrives."]],now:"In danger at the Sanctum.",q:"Who protects Earth's magic if both are gone?",rel:[["strange","Ally"],["shang","Ally"]],comics:"In the early comics he was written as Strange's servant. The MCU made him a peer."});
+
+c("ancient","The Ancient One","Magic",2016,"Doctor Strange","no","branch",35,"Strange's teacher, a sorcerer who guarded Earth for centuries.","She saw the branches before anyone gave them a name.","The block universe view in physics treats past, present and future as equally real.",{
+story:[["2016","Doctor Strange","Teaches Strange and dies."],["2019","Endgame","In the past, shows Bruce how removing a Stone splits off a dark branch."]],now:"Dead in the main timeline. Not announced for Doomsday.",q:"Her warning about branching realities is the rulebook for what's coming.",rel:[["strange","Student"],["hulk","Explained time to him"]],comics:"In the comics, an elderly man. The films recast the role."});
+
+c("agatha","Agatha Harkness","Magic",2021,"WandaVision","no","hex",280,"A very old witch who survives by taking others' power.","Death didn't stop her talking.","The word 'witch' sent tens of thousands of real people to their deaths in early modern Europe.",{
+story:[["2021","WandaVision","Poses as a neighbour and fights Wanda."],["2024","Agatha All Along","Walks the Witches' Road with Billy, dies and returns as a ghost."]],now:"A ghost guiding Billy.",q:"Does Billy go looking for his mother?",rel:[["wanda","Rival"],["death","Former love"]],comics:"A Fantastic Four character first: she was Franklin Richards' nanny in 1970."});
+
+c("death","Death (Rio Vidal)","Cosmic",2024,"Agatha All Along","no","moon",320,"A witch with a dry wit who joins a dangerous road.","Everyone on the road wanted power. She wanted what she was owed.","Cultures everywhere have given death a face, from the Greek Thanatos to Santa Muerte.",{safe:"Rio Vidal",
+story:[["2024","Agatha All Along","Revealed as Death itself, with a long history with Agatha."]],now:"At large. Not announced for Doomsday.",q:"What does Death do when whole universes die?",rel:[["agatha","Former love"]],comics:"In the comics Thanos is in love with Death, which is what drives his first great schemes."});
+
+c("watcher","The Watcher","Cosmic",2021,"What If...?","no","eye",185,"A cosmic being who observes other realities and narrates them.","He swore never to interfere. How many worlds can he watch die?","In quantum physics 'observing' means any measuring interaction. No conscious watcher is required.",{
+story:[["2021–24","What If...?","Watches branching worlds and breaks his oath to protect them."]],now:"Animated series only so far. Not announced for Doomsday.",q:"If the multiverse collapses, does he break the rule again?",rel:[[null,"Captain Carter and the Guardians of the Multiverse"]],comics:"Uatu debuted in 1963 and broke his oath to warn the Fantastic Four about Galactus."});
+
+c("shang","Shang-Chi","Avengers",2021,"Shang-Chi and the Legend of the Ten Rings","yes","rings",20,"A martial artist who inherits ten rings of enormous power.","His rings are calling something. Who answered?","Chinese martial arts include hundreds of distinct styles.",{
+story:[["2021","Shang-Chi","Defeats the Dweller-in-Darkness. The rings begin sending out a signal."]],now:"Joining the fight.",q:"What is on the other end of the beacon?",rel:[["wong","Ally"],["hulk","Met after his debut"],[null,"Katy, best friend"]],comics:"Created in 1973 during the kung fu craze."});
+
+c("shuri","Shuri","Avengers",2018,"Black Panther","yes","claws",275,"Wakanda's brilliant inventor, now its Black Panther.","She inherited the suit by losing the person she built it for.","Tutankhamun was buried with a dagger of meteorite iron. Metal from space was precious long before vibranium.",{
+story:[["2018","Black Panther","Arms her brother T'Challa."],["2022","Wakanda Forever","Loses T'Challa, becomes Black Panther and makes an uneasy peace with Namor."]],now:"Wakanda is entering the war.",q:"Will Wakanda stand with the others or alone?",rel:[[null,"T'Challa, brother"],[null,"M'Baku, ally"],[null,"Namor, uneasy ally"]],comics:"Became Black Panther in the comics in 2009."});
+
+c("scott","Scott and Cassie Lang","Young Avengers",2015,"Ant-Man","yes","orbit",5,"A thief turned shrinking hero, and the daughter who followed him.","He missed five years of her life. Now she wants to fight beside him.","Ants carry many times their weight because small bodies have a lot of muscle for their mass.",{
+story:[["2015","Ant-Man","Scott becomes Ant-Man."],["2019","Endgame","The Quantum Realm makes the time heist possible."],["2023","Quantumania","Cassie suits up as they defeat Kang."]],now:"Both are heading into the conflict.",q:"Can a father keep his daughter out of this one?",rel:[[null,"Hope van Dyne, partner"],["kate","Cassie's likely teammate"]],comics:"Cassie joins the Young Avengers as Stature."});
+
+c("marvel","Carol Danvers","Cosmic",2019,"Captain Marvel","yes","burst",48,"An Air Force pilot filled with cosmic energy.","The strongest card on the table, and Strange says Doom already took it.","Sunlight is about 8 minutes 20 seconds old when it reaches you.",{
+story:[["2019","Captain Marvel","Discovers who she is."],["2019","Endgame","Rescues Tony and fights Thanos."],["2023","The Marvels","Teams up with Monica Rambeau and Kamala Khan."]],now:"Taken by Doom, according to Strange.",q:"What can Doom do with her energy?",rel:[["kamala","Her biggest fan"],[null,"Monica Rambeau, family friend"]],comics:"Carol began as a supporting character in 1968 and became Captain Marvel in 2012."});
+
+c("kamala","Kamala Khan","Young Avengers",2022,"Ms. Marvel","maybe","hex",50,"A Jersey City teenager and superfan with hard-light powers.","She read every file. Then she started recruiting.","Light has momentum. Solar sails use it to push spacecraft.",{
+story:[["2022","Ms. Marvel","Gains powers and hears she may be a mutant."],["2023","The Marvels","Saves the day, then approaches Kate Bishop about a new team."]],now:"Building a young team. Not confirmed for Doomsday.",q:"What does being a mutant mean when the X-Men arrive?",rel:[["marvel","Hero"],["kate","Recruit"]],comics:"Debuted in 2014 and quickly became a fan favourite."});
+
+c("kate","Kate Bishop","Young Avengers",2021,"Hawkeye","yes","arrow",270,"A sharpshooting archer trained by Clint Barton.","She has no powers and she showed up anyway.","The archer's paradox: an arrow bends around the bow as it leaves, then straightens in flight.",{
+story:[["2021","Hawkeye","Earns her place beside Clint."],["2023","The Marvels (end scene)","Kamala invites her to a new team."]],now:"The Young Avengers' foot in the door.",q:"Who joins her: Kamala, Cassie, America, Billy, Tommy?",rel:[["kamala","Recruiter"],["yelena","Frenemy"],[null,"Clint Barton, mentor"]],comics:"Joined the Young Avengers in 2005."});
+
+c("america","America Chavez","Young Avengers",2022,"Multiverse of Madness","no","burst",340,"A teenager who can punch holes between universes.","Her fist is a door. Everyone will want to use it.","Wormholes are allowed by Einstein's equations, but none has ever been observed.",{
+story:[["2022","Multiverse of Madness","Learns to control her portals and begins training at Kamar-Taj."]],now:"Training. Not announced for Doomsday.",q:"Could she be the way off a dying world?",rel:[["strange","Protector"],["wanda","Hunted her"]],comics:"Joined the Young Avengers in 2013."});
+
+c("xavier","Professor X","X-Men",2000,"X-Men","yes","burst",220,"A powerful telepath who founded a school for mutants.","He can hear everyone's thoughts. What happens when a whole world screams?","Electrodes can already decode some intended speech from brain activity.",{
+story:[["2000–14","The X-Men films","Fights for peace between humans and mutants."],["2022","Multiverse of Madness","A different Xavier sits on the Illuminati and dies."],["2023","The Marvels (end scene)","Monica wakes in a universe where Beast mentions Charles."]],now:"His universe is on a collision course.",q:"Which world survives, his or the MCU's?",rel:[["magneto","Old friend and rival"],["cyclops","Student"],["jean","Student in the films"]],comics:"Created in 1963."});
+
+c("magneto","Magneto","X-Men",2000,"X-Men","yes","rings",330,"A mutant who controls metal and survived the Holocaust.","He has seen what a government does to people on a list. He won't wait for it again.","Earth's magnetic field has flipped many times, and cooling seafloor lava kept the record.",{
+story:[["2000–14","The X-Men films","Moves between enemy and ally of Xavier."]],now:"Part of the legacy X-Men facing the incursion.",q:"Would he side with Doom to save mutants?",rel:[["xavier","Old friend and rival"],["wanda","Her father in many comics, not in the MCU"],[null,"Mystique, ally"]],comics:"For decades the comics made him Wanda's father, then revised it."});
+
+c("cyclops","Cyclops","X-Men",2000,"X-Men","yes","arrow",0,"The X-Men's field leader, with beams he can't switch off.","One slip of the visor and he levels a building.","One idea is that dwarf elephant skulls, with a large central hole, helped inspire the Cyclops myth.",{
+story:[["2000–06","The X-Men films","Leads alongside Jean."]],now:"Leading the X-Men. Trailers set him against Sam.",q:"Why would two kinds of heroes fight each other?",rel:[["xavier","Mentor"],["jean","Love"],["sam","Clash in the trailer"],[null,"Beast, Mystique, Nightcrawler: also confirmed"]],comics:"One of the original five X-Men from 1963."});
+
+c("gambit","Gambit","X-Men",2024,"Deadpool & Wolverine","yes","cards",310,"A Cajun mutant who charges objects, usually cards, with explosive energy.","He asked if anyone remembered him. Turns out Marvel did.","Kinetic energy grows with the square of speed.",{
+story:[["2024","Deadpool & Wolverine","Fights from the Void, a dumping ground for pruned lives."]],now:"Turns up with the X-Men.",q:"How did he get out of the Void?",rel:[[null,"Rogue, great love in the comics"]],comics:"Debuted in 1990."});
+
+c("jean","Jean Grey","X-Men",2026,"Spider-Man: Brand New Day","maybe","burst",12,"A young telepath whose power outruns her control.","She could take over anyone in New York. One boy let her in.","The phoenix, reborn from fire, is far older than comics and appears in classical writing.",{
+story:[["2026","Brand New Day","Attacks Damage Control while searching for Sara, possesses MJ and Bruce, and is saved by Peter."]],now:"A bridge to the MCU's own X-Men.",q:"Is she on Doom's list?",rel:[["peter","Saved her"],["hulk","Took over his mind"],["xavier","Mentor in other worlds"]],comics:"The Phoenix saga is one of Marvel's most famous stories."});
+
+c("deadpool","Deadpool","X-Men",2016,"Deadpool","maybe","burst",355,"A mouthy mercenary who can't die and knows he's in a film.","He broke the multiverse's rules for a better reason than you'd think: his friends.","Theatre had a name for the 'fourth wall' by the 1700s.",{
+story:[["2016–18","Deadpool 1 and 2","Does it his way."],["2024","Deadpool & Wolverine","Saves his own universe from being left to wither."]],now:"Not confirmed to appear.",q:"Can anyone keep him out?",rel:[["wolverine","Reluctant partner"]],comics:"Debuted in 1991 as a villain."});
+
+c("wolverine","Wolverine","X-Men",2000,"X-Men","maybe","claws",50,"A mutant who heals from almost anything, with metal-laced claws.","He has outlived everyone he tried to save.","Axolotls can regrow whole limbs.",{
+story:[["2000–17","X-Men films and Logan","One version's story ends in Logan."],["2024","Deadpool & Wolverine","Another Logan gets a second chance."]],now:"Hugh Jackman's return in Doomsday isn't confirmed.",q:"Will he be held back for Secret Wars?",rel:[["deadpool","Partner"],[null,"Laura, in effect a daughter"]],comics:"First fought the Hulk in 1974."});
+
+// u(name, tag, safe, spoiler, people)
+const U=[
+["Earth-616","The main MCU","Home of the Avengers.","Strange's third eye, the incursions and Doom all converge here. The TVA calls its protected history the Sacred Timeline.",["thor","sam","strange","peter"]],
+["Earth-828","The Fantastic Four","A bright retro-future Earth with its own first family.","Galactus came for Franklin here. The family's ship later reaches 616.",["reed","sue"]],
+["Fox X-Men universe","Earth-10005","The world of the X-Men films that began in 2000.","Deadpool saves it from decay. Doomsday brings its heroes into the collision.",["xavier","magneto","cyclops","wolverine","deadpool"]],
+["Raimi universe","Tobey Maguire's Spider-Man","The Spider-Man films that began in 2002.","This Peter crossed over in No Way Home. A Doomsday appearance isn't confirmed.",["peter"]],
+["Webb universe","Andrew Garfield's Spider-Man","The Amazing Spider-Man films.","This Peter also crossed over in No Way Home. A Doomsday appearance isn't confirmed.",["peter"]],
+["Earth-838","The Illuminati","A world visited in Multiverse of Madness.","Its secret council of Mordo, Captain Carter, Captain Marvel (Maria Rambeau), Black Bolt, Reed Richards and Professor X was torn apart by Wanda.",["wanda","strange","xavier"]],
+["The Void","Where pruned things go","A wasteland beyond ordinary time.","Seen in Loki and Deadpool & Wolverine.",["loki","gambit","deadpool"]],
+["What If worlds","The Watcher's view","Animated branches where one choice changed.","Includes Captain Carter's world.",["watcher","peggy"]]];
+
+const ROUTE=[["X-Men and X2","Meet Professor X and Magneto","core"],["The Avengers","The original team","core"],["Infinity War","What losing looks like","core"],["Endgame","Where Steve's choice happens","core"],["Loki, seasons 1 and 2","How the multiverse works","core"],["Multiverse of Madness","Incursions, Clea, the third eye","core"],["The Fantastic Four: First Steps","The family and the first sight of Doom","core"],["Thunderbolts*","The New Avengers","core"],["WandaVision and VisionQuest","Wanda's road to Doom","more"],["No Way Home and Brand New Day","Peter, the Hulk, Strange's warning","more"],["Deadpool & Wolverine","Gambit and the Void","more"],["Captain America: Brave New World","Sam's Captaincy","more"],["Shang-Chi","The ten rings","more"],["The Marvels","Young Avengers and the X-Men door","more"]];
+// Spoiler-free hooks, shown until the switch is on
+Object.entries({
+steve:"The first super soldier was a man everyone had turned away.",
+peggy:"She never needed a serum.",
+thor:"A god who had to learn how to be humble.",
+loki:"The brother who wanted a throne. How far would he go?",
+sam:"No serum, just wings and nerve. Is that enough?",
+bucky:"Steve's best friend, and one of his hardest fights.",
+yelena:"She was trained never to be a hero.",
+hulk:"The smartest man in the room is afraid of his own temper.",
+shehulk:"A lawyer who never asked to be green.",
+peter:"What does a kid owe the world when he can do what others can't?",
+wanda:"She can bend reality. Who gets to tell her no?",
+vision:"If you're built, not born, who are you?",
+strange:"He lost the hands that made him. Then he found something stranger.",
+clea:"A visitor from a darker dimension.",
+death:"A new face on a dangerous road.",
+agatha:"The neighbour who is a little too interested.",
+sue:"The quiet one can stop almost anything.",
+kate:"She has no powers and she shows up anyway.",
+shang:"He ran from his father. The family business followed.",
+shuri:"The smartest person in Wakanda would like a word.",
+scott:"A small-time thief with a daughter to impress.",
+marvel:"What if your whole past was a story someone else told you?",
+kamala:"What happens when the superfan gets powers?",
+america:"Her fist is a door.",
+jean:"A mind too loud to keep to itself.",
+gambit:"Never play cards with a man who can make them explode.",
+deadpool:"He knows you're watching.",
+wolverine:"He heals from everything except memory."
+}).forEach(([k,v])=>X[k].safeHook=v);
+X.shuri.who="Wakanda's brilliant inventor and princess.";
+X.bucky.who="Steve's childhood friend, a soldier with a metal arm in later films.";
+X.death.group="Magic";
+const before=C.length;
+c("tony","Tony Stark","Avengers",2008,"Iron Man","no","burst",8,"A genius inventor who built his first armour in a cave and started the Avengers era.","He started all of it with a box of scraps.","Powered exoskeletons are real and are being tested to help people lift and walk.",{safeHook:"He started all of it with a box of scraps.",
+story:[["2008","Iron Man","Escapes captivity and becomes Iron Man."],["2016","Civil War","Splits the Avengers and mentors Peter."],["2018","Infinity War","Loses Peter and half of everyone."],["2019","Endgame","Snaps to destroy Thanos's army and dies."]],now:"Dead. Robert Downey Jr. returns as Doom, a different character on the face of it.",q:"Why does Doom look like him?",rel:[["peter","Mentored"],["steve","Teammate and rival"],[null,"Pepper Potts, wife"],[null,"Morgan, daughter"],["doom","Same actor"]],comics:"First appeared in 1963."});
+c("natasha","Natasha Romanoff","Avengers",2010,"Iron Man 2","no","hourglass",355,"A Red Room spy who became a founding Avenger.","The Avenger with no powers paid the highest price.","Cold War spies really did hide microfilm in hollow coins.",{safeHook:"A spy with a ledger to wipe clean.",
+story:[["2012","The Avengers","Helps close the portal over New York."],["2019","Endgame","Gives her life on Vormir so the team can get the Soul Stone."],["2021","Black Widow","A look back at her family, including Yelena."]],now:"Dead. Yelena carries on in her own way.",q:"Can Yelena be a leader without living in her sister's shadow?",rel:[["yelena","Sister"],["hulk","Close bond"],["steve","Teammate"]],comics:"Debuted in 1964 as a Soviet spy."});
+c("billy","Billy and Tommy","Young Avengers",2021,"WandaVision","no","hex",205,"Wanda's twin sons.","Their world vanished. They found a way back anyway.","Identical twins share nearly all their DNA, but not their fingerprints.",{safeHook:"Twins with a very unusual childhood.",
+story:[["2021","WandaVision","Born inside Westview and vanish with it."],["2024","Agatha All Along","Billy is revealed to be living in the body of a boy named William Kaplan."],["2026","VisionQuest","Tommy is found and the boys reunite with Vision."]],now:"Embodied again and with their father.",q:"Will they go after their mother?",rel:[["wanda","Mother"],["vision","Father"],["agatha","Billy's guide"]],comics:"As Wiccan and Speed they are Young Avengers."});
+c("namor","Namor","Cosmic",2022,"Black Panther: Wakanda Forever","maybe","wings",180,"The winged-ankled ruler of Talokan, an underwater nation. He calls himself a mutant.","He doesn't forget what the surface did to his people.","Less than a third of the seafloor has been mapped in high resolution.",{safeHook:"An ocean king nobody on the surface knew about.",
+story:[["2022","Wakanda Forever","Goes to war with Wakanda, then accepts a truce with Shuri."]],now:"An uneasy ally.",q:"Whose side is Talokan on when worlds collide?",rel:[["shuri","Uneasy truce"]],comics:"One of Marvel's oldest characters, from 1939."});
+c("daredevil","Daredevil and Kingpin","Street level",2015,"Daredevil (Netflix)","no","web",0,"A blind lawyer-vigilante and the crime boss he keeps fighting.","Not every war is for the universe. Some are for a few city blocks.","Some blind people use tongue clicks to echolocate.",{safeHook:"A lawyer by day who hears everything.",
+story:[["2015–18","Daredevil on Netflix","Matt Murdock and Wilson Fisk begin their feud. Marvel now lists these shows on its official timeline."],["2021","Hawkeye and No Way Home","Both return to the films' world."],["2025","Daredevil: Born Again","The feud resumes."]],now:"Not announced for Doomsday.",q:"Do street heroes get pulled in by Secret Wars?",rel:[["peter","Matt once advised him"],["kate","Her series revealed Kingpin"],["shehulk","Fellow lawyer"]],comics:"Daredevil debuted in 1964."});
+const added=C.splice(before);C.splice(1,0,...added.slice(0,2));C.push(...added.slice(2));
+X.steve.story[4]=["2019","Endgame","Wields Mjolnir, returns the Stones, stays with Peggy and reappears as an old man to give Sam the shield. Whether that was a separate timeline is debated, even among the film's makers."];
+X.steve.story.push(["2026","Endgame Encore (new scene)","While he and Peggy dance, Loki arrives in a TVA jacket: \"I can help you, both of you.\""]);
+X.loki.now="Seen in a TVA jacket at Steve and Peggy's door, offering help.";
+X.doom.story.splice(3,0,["2026","Endgame Encore (end scene)","Hammers his own mask into shape in a cave."]);
+X.doom.rel.push(["tony","Shares a face"]);X.yelena.rel[0]=["natasha","Sister"];X.shang.rel.push([null,"Wenwu, father (the film's take on the Mandarin)"]);X.shang.who="A martial artist and son of Wenwu, who inherits ten rings of enormous power.";
+
+// Road to Doomsday: [chapter, what happened, what to remember, people, covered in]
+const ROAD=[
+["The snap and the sacrifice","Thanos wiped out half of all life. Five years later the Avengers undid it. Natasha died for the Soul Stone and Tony died ending the war.","The two who are gone shaped everyone who is left.",["tony","natasha","thor","hulk"],"Infinity War, Endgame"],
+["The rules of time travel","The Avengers borrowed Stones from the past. Changing the past doesn't rewrite your present; it can split off a new branch, which is why the Stones had to go back.","This is the rulebook for everything after.",["ancient","hulk"],"Endgame"],
+["Steve goes home, Sam steps up","Steve stayed with Peggy and returned as an old man to pass on the shield. Sam took up the name and later faced the Red Hulk.","Steve's choice may be the thread Doom pulls.",["steve","peggy","sam","bucky"],"Endgame, The Falcon and the Winter Soldier, Brave New World"],
+["Loki, the TVA and the multiverse","The TVA pruned any \"Nexus event\" that strayed from one Sacred Timeline. He Who Remains, a variant of Kang, ran it to stop a repeat of an ancient multiversal war between his variants. Pruned things went to the Void, guarded by the monster Alioth. He Who Remains died, timelines branched, and Loki now holds them together as a great tree.","One person is holding the whole multiverse up.",["loki"],"Loki seasons 1 and 2"],
+["Kang the Conqueror","Scott and family fought another Kang variant in the Quantum Realm. Many more variants were gathering.","Marvel has since moved its big villain to Doom.",["scott"],"Quantumania"],
+["Wanda's family","Wanda made a life in Westview, lost it, then dreamwalked into other versions of herself and tore through Earth-838 and its Illuminati, including Captain Carter. Billy and Tommy later found bodies of their own, and Vision found them.","The whole family is back in play, and Doom has Wanda.",["wanda","vision","billy","agatha","strange","america"],"WandaVision, Multiverse of Madness, Agatha All Along, VisionQuest"],
+["Peter without a mentor","Tony was gone, Mysterio exposed Peter, two other Peters helped him, and May died. He gave up being remembered and carried on alone.","The spell that erased him is already cracking.",["peter","tony","strange","jean"],"Far From Home, No Way Home, Brand New Day"],
+["Deadpool, Wolverine and the Void","The TVA planned to speed up the death of Deadpool's universe with a machine called the Time Ripper. He and a Wolverine met Gambit and others in the Void and stopped it.","The Fox X-Men universe is officially connected.",["deadpool","wolverine","gambit"],"Deadpool & Wolverine"],
+["Two more universes","The Fantastic Four's Earth-828 survived Galactus. The Fox X-Men live in their own world, with their own Jean Grey, separate from the young Jean that Peter met.","Same names, different people.",["reed","sue","xavier","magneto","cyclops","jean"],"The Fantastic Four: First Steps, the X-Men films"],
+["Wakanda and Talokan","T'Challa died and Shuri became Black Panther. Namor's hidden nation stepped into view.","Wakanda has a new leader and a new neighbour.",["shuri","namor"],"Wakanda Forever"],
+["New and Young Avengers","Yelena's misfits saved New York from Bob's dark side, the Void, and were branded the New Avengers. Meanwhile Kamala started recruiting.","There are several teams and one name to fight over.",["yelena","bucky","sam","kate","kamala"],"Thunderbolts*, Hawkeye, The Marvels"],
+["What if?","The Watcher followed branches where one choice changed, including Captain Carter and a zombie outbreak that later got its own series.","Good for understanding variants. Not required viewing.",["watcher","peggy"],"What If...?, Marvel Zombies"],
+["On the doorstep","Loki knocks on Steve and Peggy's door. Doom takes Banner and wakes Wanda. Strange says Carol is gone too. At the TVA, an alarm counts universe collisions up to 3,000.","The multiverse is collapsing and Doom is gathering power.",["loki","doom","strange","marvel"],"Endgame Encore, VisionQuest, Brand New Day re-release"]];
+const THEORY=[
+["Is Doom a Tony Stark variant?","Same face only","The likelier reading for now. Doom is Victor von Doom, with his own name and history, and the shared face could matter mainly to people like Peter who knew Tony.","He is a variant","He forges his mask in a cave with a hammering sound that recalls Tony's first armour."],
+["Did Steve cause this?","Yes, partly","The trailers put Steve and Peggy's family at the centre, and Loki comes to their door.","Not necessarily","Incursions have other triggers, and Strange says Doom started them."],
+["Is the third-eyed sorcerer Strange?","Yes, controlled","Strange was last seen with a third eye and Doom's magic closing in.","Unproven","Nothing on screen has confirmed who it is."]];
+const n2=C.length;
+c("clint","Clint Barton","Avengers",2011,"Thor","maybe","arrow",280,"An archer and one of the six original Avengers.","No powers, just aim.","Skilled archers learn to release between heartbeats and breaths to stay steady.",{safeHook:"No powers, just aim.",
+story:[["2012","The Avengers","Joins the original team."],["2019","Endgame","Loses his family in the snap, gets them back, and loses Natasha."],["2021","Hawkeye","Trains Kate Bishop."]],now:"Home with his family.",q:"Would he come back for one more fight?",rel:[["natasha","Closest friend"],["kate","Protégée"]],comics:"Began as a reluctant villain in 1964."});
+c("nebula","Nebula","Cosmic",2014,"Guardians of the Galaxy","maybe","gear",215,"Thanos's adopted daughter, rebuilt with machine parts.","Raised to be a weapon, she chose to be something else.","Cochlear implants already connect electronics to the nervous system.",{safeHook:"Raised to be a weapon.",
+story:[["2018","Infinity War","Survives the snap."],["2019","Endgame","Helps win back the Stones."],["2023","Guardians of the Galaxy Vol. 3","Stays to look after Knowhere."]],now:"Helping run Knowhere.",q:"Who looks after the cosmos if worlds collide?",rel:[["rocket","Teammate"],[null,"Gamora, sister"],[null,"Thanos, adoptive father"]],comics:"Created in 1985."});
+c("rocket","Rocket","Cosmic",2014,"Guardians of the Galaxy","maybe","orbit",30,"A genetically altered raccoon with a gift for engineering.","The smallest survivor carried one of the biggest losses.","Raccoons are good puzzle solvers and can work simple latches.",{safeHook:"Do not call him a pet.",
+story:[["2018","Infinity War","Survives while most of his team vanishes."],["2019","Endgame","Helps with the time heist."],["2023","Guardians of the Galaxy Vol. 3","Faces his past and becomes captain of a new Guardians team."]],now:"Captain of the Guardians.",q:"Will the new Guardians join the fight?",rel:[["nebula","Teammate"],["thor","Travelled together"],[null,"Groot, best friend"]],comics:"First appeared in 1976."});
+c("rhodey","War Machine","Avengers",2008,"Iron Man","maybe","gear",190,"James Rhodes, an Air Force officer and Tony Stark's best friend.","He was replaced, and the world didn't notice.","Pilots in fast turns wear suits that squeeze their legs so blood stays near the brain.",{safeHook:"The friend who keeps Tony honest.",
+story:[["2016","Civil War","Is badly injured."],["2019","Endgame","Survives the snap and fights on."],["2023","Secret Invasion","It emerges that a Skrull had been posing as him; the real Rhodey is freed."]],now:"Recovering his life.",q:"How much of what happened did he miss?",rel:[["tony","Best friend"]],comics:"First appeared in 1979."});
+C.push(...C.splice(n2));
+ROAD[0][1]="Thanos wiped out half of all life. All six original Avengers survived (Tony, Steve, Thor, Banner, Natasha and Clint), along with Nebula, Rocket and War Machine, and Captain Marvel joined them. Five years later they undid the snap. Natasha died for the Soul Stone and Tony died ending the war.";
+ROAD[0][3]=["tony","steve","thor","hulk","natasha","clint","marvel","nebula","rocket","rhodey"];
+X.vision.group="Androids";
+const n3=C.length;
+c("ultron","Ultron","Androids",2015,"Avengers: Age of Ultron","no","gear",0,"An artificial intelligence built to protect Earth that decided humanity was the threat.","He was built to keep us safe.","Real AI researchers study the same worry: a goal followed too literally.",{safeHook:"He was built to keep us safe.",
+story:[["2015","Age of Ultron","Turns on his makers and is defeated."],["2021","What If...?","A version wins every Infinity Stone and threatens the whole multiverse."],["2026","VisionQuest","Returns to trouble Vision, and is still out there at the end."]],now:"At large.",q:"Does he come back for Secret Wars?",rel:[["vision","His creation"],["tony","Built him with Bruce"]],comics:"Created in 1968."});
+c("monica","Monica Rambeau","Cosmic",2019,"Captain Marvel","maybe","burst",285,"The daughter of Carol's best friend, who can sense and use light and energy.","She sealed the door from the wrong side.","Your eyes see only a thin slice of the electromagnetic spectrum.",{safeHook:"Light behaves differently around her.",
+story:[["2021","WandaVision","Passes through Wanda's barrier and gains powers."],["2023","The Marvels","Closes a tear in space from the far side and wakes in an X-Men universe, with Beast and another version of her mother."]],now:"Stuck in another universe.",q:"Is she the bridge between the Avengers and the X-Men?",rel:[["marvel","Family friend"],["kamala","Teammate"],["wanda","Met her in Westview"]],comics:"In 1982 she became a Captain Marvel and later led the Avengers."});
+c("starlord","Peter Quill (Star-Lord)","Cosmic",2014,"Guardians of the Galaxy","maybe","orbit",345,"A man taken from Earth as a boy who became leader of the Guardians.","He finally went home. Home may not last.","The Voyager probes carry a golden record of Earth's music, still travelling outward.",{safeHook:"One cassette tape, a whole galaxy.",
+story:[["2018","Infinity War","Fights Thanos and vanishes in the snap."],["2023","Guardians of the Galaxy Vol. 3","Leaves the team to reconnect with his grandfather on Earth."]],now:"On Earth. Marvel promos have teased a return, but it isn't confirmed.",q:"Will the Legendary Star-Lord answer the call?",rel:[["rocket","Teammate"],["nebula","Teammate"],["thor","Travelled together"]],comics:"First appeared in 1976."});
+c("skaar","Skaar","Young Avengers",2022,"She-Hulk: Attorney at Law","no","burst",95,"Bruce Banner's son from the planet Sakaar.","The Hulk's son has barely said a word. Yet.","Gladiators in Rome often followed a mostly plant-based diet.",{safeHook:"A newcomer with a famous father.",
+story:[["2022","She-Hulk","Bruce introduces him at a family barbecue."]],now:"Not announced for Doomsday.",q:"Will he join a young team?",rel:[["hulk","Father"],["shehulk","Cousin"]],comics:"Debuted in 2006."});
+C.push(...C.splice(n3));
+X.doom.who="Victor von Doom commands both advanced science and sorcery. In the comics he rules the nation of Latveria and sees himself as the hero.";
+X.doom.rel.push(["xavier","On a collision course"]);
+X.doom.story.push(["2026","Doomsday final trailer","Accuses the heroes of living \"stolen lives\" and appears to command an army of Sentinels."]);
+X.doom.comics+=" He and Reed were college students together, and Doom blamed Reed when his own experiment went wrong.";
+X.scott.story.splice(1,0,["2018–19","The Quantum Realm","Is stranded during the snap. A rat frees him five years later, though it felt like hours to him. His idea of travelling through the Quantum Realm sends Tony to work on time travel."]);
+
+const THREE={Androids:["vision","ultron"],Aliens:["thor","loki","rocket","nebula","starlord"],Wizards:["strange","wong","clea","wanda","agatha","ancient","billy"]};
+
+// [title, always shown, shown with spoilers]
+const IDEAS=[
+["Incursions","Two universes collide and one or both can be destroyed.","Multiverse of Madness brings them in: the Illuminati warn that careless travel between universes can cause one, and Clea says Strange has. In the comics the two Earths hit each other, and destroying one of them saves both universes."],
+["The time heist","The Avengers travelled through the Quantum Realm to borrow Infinity Stones from the past and undo the snap.","Scott's five missing years gave them the idea and Tony worked out the method. The final Doomsday trailer points back to it: Doom says the heroes are living stolen lives."],
+["The TVA","The Time Variance Authority is an office outside time that polices timelines.","Its staff are variants with erased memories. It prunes branches into the Void. Magic doesn't work inside it, and Infinity Stones are useless there: one worker keeps some as paperweights."],
+["The multiversal war","Long before the films' present, versions of one man fought across universes.","A 31st-century scientist found other universes and met his variants. Some wanted conquest. The one who became He Who Remains won using Alioth, isolated the Sacred Timeline and built the TVA to stop it happening again."],
+["The Council of Kangs","A gathering of many versions of Kang.","Quantumania's mid-credits scene shows Immortus, Rama-Tut and the Scarlet Centurion calling together a huge crowd of variants. The idea comes from 1980s comics. Marvel has since made Doom the main threat."],
+["Sentinels","Giant robots built to hunt mutants.","X-Men: Days of Future Past showed a future where they had nearly won. The Doomsday trailer shows a new army of them, apparently under Doom's control."],
+["Science and magic","Most heroes pick one. Doom uses both.","Strange's sorcery and Reed's physics are separate toolkits. Doom's armour and spellcraft combine them, which is what makes him so hard to counter."],
+["What If...? variants","An animated series where one changed choice makes a new world.","An Ultron who takes every Infinity Stone, T'Challa as Star-Lord, Captain Carter, a zombie outbreak, and an Old West Shang-Chi alongside Kate Bishop."],
+["Androids, aliens and wizards","Sam Wilson's \"Big Three\" kinds of trouble, from The Falcon and the Winter Soldier.","Use the Big Three buttons on the Characters page. Vision is technically a synthezoid, but he counts."]];
+
+// [year, title, creators, premise, spoiler]
+const WARS=[
+["1984–85","Marvel Super Heroes Secret Wars","12 issues. Jim Shooter, Mike Zeck and Bob Layton.","A cosmic being called the Beyonder carries heroes and villains to a patchwork planet, Battleworld, and tells them to fight for their desires.","Doom manages to steal the Beyonder's power. Spider-Man finds the black costume that later becomes Venom, and She-Hulk takes the Thing's place in the Fantastic Four."],
+["2015–16","Secret Wars","9 issues. Jonathan Hickman and Esad Ribić.","Incursions have destroyed the multiverse. What is left is stitched into one Battleworld.","Doom took the power to build it and rules as God Emperor, with Strange as his sheriff. Survivors including Reed Richards and Miles Morales challenge him, and Reed's side ultimately restores the multiverse."]];
+const KEY=[["doom","The man in the middle"],["reed","His rival, and central to the 2015 comic"],["strange","Doom's sheriff in that comic"],["steve","His choice may have started things"],["loki","Holds the branches together"],["wanda","Power Doom wants"],["peter","Not yet confirmed for Doomsday"]];
+const add=(id,name,year,debut,dd,art,hue,who,hook,curio,story,now,q,rel,comics)=>c(id,name,"",year,debut,dd,art,hue,who,hook,curio,{safeHook:hook,story,now,q,rel,comics});
+add("johnny","Johnny Storm",2025,"The Fantastic Four: First Steps","yes","burst",22,"The Human Torch, Sue's younger brother and part of a world-famous family.","Fame is easy. Being useful is the test.","The Sun's visible surface is about 5,500 °C.",[["2025","First Steps","Already a celebrity hero after the space flight that gave the four their powers, he cracks the Silver Surfer's language and past."]],"With his family.","How does a hometown celebrity cope in a universe that doesn't know him?",[["sue","Sister"],["reed","Brother-in-law"],["ben","Teammate"],["surfer","A connection"]],"Debuted in 1961. An earlier android Human Torch dates to 1939.");
+add("ben","Ben Grimm (The Thing)",2025,"The Fantastic Four: First Steps","yes","shards",28,"A pilot turned to living rock, and a much loved public figure.","The strongest member may also be the gentlest.","Granite can take enormous squeezing force but cracks far more easily when pulled.",[["2025","First Steps","Lives as a famous hero with his family and helps them face Galactus."]],"With his family.","Where does he fit among so many heavy hitters?",[["reed","Best friend"],["sue","Teammate"],["johnny","Teammate"]],"Debuted in 1961.");
+add("surfer","Silver Surfer (Shalla-Bal)",2025,"The Fantastic Four: First Steps","no","wings",210,"A silver herald who travels space on a board.","What would you become to save your home?","Voyager 1 crossed into interstellar space in 2012.",[["2025","First Steps","Serves Galactus to spare her world, then turns on him and goes through the portal with him."]],"Gone with Galactus. Not announced for Doomsday.","Will she return when worlds collide?",[["johnny","A connection"]],"The comics' best-known Surfer is Norrin Radd, who also appeared in 2007's Fantastic Four: Rise of the Silver Surfer. Shalla-Bal was his love.");
+add("riri","Riri Williams (Ironheart)",2022,"Black Panther: Wakanda Forever","no","gear",350,"A young inventor who builds her own armour.","Every genius has a price. Hers came with a signature.","Titanium alloys are prized for being strong and light.",[["2022","Wakanda Forever","Helps Wakanda."],["2025","Ironheart","Falls in with a crew that includes Joe, really Zeke Stane, son of the first Iron Man villain Obadiah Stane. It ends with her making a deal with Mephisto to get her friend Natalie back."]],"Bound by a bargain.","What will Mephisto ask for?",[["shuri","Ally"],["tony","Follows his path"]],"Debuted in 2016.");
+add("beast","Hank McCoy (Beast)",2006,"X-Men: The Last Stand","yes","claws",225,"A brilliant blue-furred mutant scientist and diplomat.","The gentlest mind in the room has claws.","Gorillas walk on their knuckles.",[["2006","The Last Stand","Joins the fight as a government official turned X-Man."],["2023","The Marvels (end scene)","Meets Monica Rambeau."]],"With the X-Men.","What has Monica told him?",[["xavier","Old friend"],["monica","Found her"]],"One of the original five X-Men. The prequel films show a younger Hank.");
+add("mystique","Mystique",2000,"X-Men","yes","hex",230,"A blue-skinned shapeshifter who can pass as anyone.","Trust nobody's face.","The mimic octopus can imitate other sea animals.",[["2000–06","The X-Men films","Serves as Magneto's closest ally."]],"Returning for Doomsday.","Whose face will she borrow?",[["magneto","Ally"],["yelena","Fight in the trailer"]],"Debuted in 1978. In the comics she is Nightcrawler's mother.");
+add("nightcrawler","Nightcrawler",2003,"X2: X-Men United","yes","moon",245,"A devout, acrobatic mutant who teleports.","Now you see him. Then you smell brimstone.","Quantum teleportation transfers information about a state, not matter.",[["2003","X2","Is brainwashed into attacking the President, then joins the X-Men."]],"Teleporting heroes into the fight.","How far can he jump when worlds overlap?",[["mystique","His mother in the comics"],["cyclops","Teammate"]],"Debuted in 1975.");
+add("elektra","Elektra",2003,"Daredevil (film)","no","claws",355,"A deadly martial artist tied closely to Daredevil.","Some people refuse to stay buried.","In Greek tragedy, Electra's story is about avenging her father.",[["2003–05","Daredevil and Elektra films","Appears opposite Ben Affleck's Daredevil, then leads her own film."],["2016","Netflix Daredevil","A different version, played by another actor, appears."],["2024","Deadpool & Wolverine","The film version fights in the Void alongside Blade, X-23 and Gambit."]],"The Void version's fate after the battle is left open.","Could the Void's survivors return for Secret Wars?",[["daredevil","Love and rival"],["gambit","Fought together"],["deadpool","Fought together"]],"Created by Frank Miller in 1981.");
+add("punisher","Frank Castle (Punisher)",2016,"Netflix Daredevil","no","arrow",5,"A former Marine waging a one-man war on criminals.","He doesn't want to save the world. He wants someone to pay.","Skull emblems have marked military units for centuries.",[["2016–19","Daredevil and The Punisher","Begins his war."],["2025","Daredevil: Born Again","Returns."],["2026","Brand New Day","Helps Peter protect MJ."]],"Back in New York.","Do street fighters join a multiverse war?",[["daredevil","Uneasy ally"],["peter","Fought beside him"]],"First appeared fighting Spider-Man in 1974.");
+add("jessica","Jessica Jones",2015,"Jessica Jones","no","eye",270,"A private investigator with super strength and a sharp tongue.","She'd rather close a case than wear a cape.","Many places require private investigators to hold a licence.",[["2015–19","Jessica Jones","Works cases in New York."],["2017","The Defenders","Teams up with Daredevil, Luke Cage and Iron Fist."],["2026","Daredevil: Born Again","Returns."]],"Back on the streets.","Is a new Defenders team coming?",[["luke","Partner for a time"],["daredevil","Ally"]],"Debuted in 2001.");
+add("luke","Luke Cage",2015,"Jessica Jones","no","rings",48,"A Harlem hero with unbreakable skin.","Bulletproof doesn't mean untouchable.","Chemist Stephanie Kwolek discovered the fibre behind Kevlar in 1965.",[["2016–18","Luke Cage","Protects Harlem."],["2017","The Defenders","Joins the street team."]],"Not announced for Doomsday.","Who looks after Harlem if the sky falls?",[["jessica","History together"],["ironfist","Friend"]],"Debuted in 1972.");
+add("ironfist","Danny Rand (Iron Fist)",2017,"Iron Fist","no","burst",75,"A martial artist who can focus his energy into one fist.","One punch, years of training.","Breaking boards depends on speed far more than size.",[["2017–18","Iron Fist","Returns to New York with his power."],["2017","The Defenders","Fights the Hand."]],"Not announced for Doomsday.","Could he and Shang-Chi cross paths?",[["luke","Friend"],["daredevil","Ally"]],"Debuted in 1974.");
+X.tony.story.splice(1,0,["2015","Age of Ultron","Builds Ultron with Bruce Banner. It goes badly wrong, and they go on to create Vision."]);
+X.hulk.story[2]=["2019","Endgame","Becomes Smart Hulk, also called Professor Hulk, and uses the Stones, injuring his arm."];
+X.deadpool.story[1][2]="Is sent to the Void, where he fights alongside Wolverine, Blade, Elektra, X-23 and Gambit, and saves his universe.";
+X.cyclops.rel=X.cyclops.rel.filter(r=>r[0]);X.cyclops.rel.push(["beast","Teammate"],["mystique","Old enemy"],["nightcrawler","Teammate"]);
+X.reed.rel=[["sue","Wife"],[null,"Franklin, son"],["johnny","Brother-in-law"],["ben","Best friend"],["doom","Rival"]];
+add("redguardian","Alexei Shostakov (Red Guardian)",2021,"Black Widow","yes","rings",0,"A Soviet super soldier past his prime, and a father figure to Yelena and Natasha.","Big talk, bigger heart.","The Soviet Union put the first person in space in 1961.",[["2021","Black Widow","Breaks out of prison and reunites with his makeshift family."],["2025","Thunderbolts*","Joins the team that becomes the New Avengers."]],"With the New Avengers.","Can he finally be the hero he claims to have been?",[["yelena","Daughter figure"],["natasha","Daughter figure"]],"Debuted in 1967.");
+add("ghost","Ava Starr (Ghost)",2018,"Ant-Man and the Wasp","yes","wings",195,"A woman who can phase through solid objects after a childhood accident.","She can walk through walls. Trusting people is harder.","Quantum tunnelling lets particles cross barriers they classically couldn't.",[["2018","Ant-Man and the Wasp","Seeks a cure as her unstable body causes her pain."],["2025","Thunderbolts*","Joins the New Avengers."]],"With the New Avengers.","What happens to her powers when worlds collide?",[["yelena","Teammate"],["scott","Once opponents"]],"In the comics, Ghost was originally a male Iron Man villain.");
+add("usagent","John Walker (U.S. Agent)",2021,"The Falcon and the Winter Soldier","yes","shards",215,"A decorated soldier the government picked to be a new Captain America.","He got the shield. He couldn't carry what came with it.","A medal records an act. It can't measure how someone copes afterwards.",[["2021","The Falcon and the Winter Soldier","Is named Captain America, kills a man in public after his partner dies, and is stripped of the title. He becomes U.S. Agent."],["2025","Thunderbolts*","Joins the New Avengers."]],"With the New Avengers.","How will he and Sam work side by side?",[["sam","Rival for the shield"],["bucky","Teammate"],["yelena","Teammate"]],"Debuted in 1986.");
+add("sentry","Bob Reynolds (Sentry)",2025,"Thunderbolts*","yes","moon",48,"An ordinary, troubled man given enormous power.","The strongest person on the team is fighting himself.","Light and shadow are made together: a brighter lamp casts a sharper one.",[["2025","Thunderbolts*","Gains the Sentry's power, is overtaken by his dark side, the Void, and is pulled back by his new friends."]],"With the New Avengers, holding back from using his powers.","What happens if the Void returns during an incursion?",[["yelena","Helped bring him back"]],"Debuted in 2000.");
+X.sam.story.splice(2,1,["2021","The Falcon and the Winter Soldier","Struggles with the shield and hands it to a museum. After John Walker's fall, he takes it up, with a new vibranium wing suit from Wakanda."]);
+X.sam.story[3]=["2025","Brave New World","In his own film as Captain America, he stops a conspiracy and faces President Ross as the Red Hulk."];
+X.sam.rel.push(["usagent","Rival for the shield"]);
+X.yelena.rel.push(["redguardian","Father figure"],["sentry","Teammate"],["ghost","Teammate"],["usagent","Teammate"]);
+add("isaiah","Isaiah and Eli Bradley",2021,"The Falcon and the Winter Soldier","no","rings",25,"A super soldier whose story was buried, and his grandson Eli.","The country had a Black super soldier long before Sam, and hid him.","In the real Tuskegee study, treatment was withheld from Black men for decades.",[["2021","The Falcon and the Winter Soldier","Sam learns Isaiah was imprisoned and experimented on. Eli looks after him."],["2025","Brave New World","Isaiah is framed in an attack, and Sam fights to clear him."]],"With Sam's support.","Could Eli join the Young Avengers as Patriot, as in the comics?",[["sam","Friend"]],"Isaiah debuted in 2003. Eli became Patriot of the Young Avengers in 2005.");
+X.sentry.who="An ordinary, troubled man given power so great he is one of the strongest beings in the MCU.";
+X.thor.story.splice(3,1,["2018–19","Infinity War & Endgame","Forges Stormbreaker, still fails to stop the snap, falls apart, and finds his way back."]);
+X.thor.story[4]=["2022","Love and Thunder","Fights Gorr the God Butcher, loses Jane Foster, and adopts Gorr's daughter, Love."];
+X.wanda.story.splice(3,0,["2021","WandaVision (end scene)","Leaves Westview with Agatha's Darkhold and begins studying it."]);
+const sp=["2021","No Way Home","Asks Strange to make the world forget he is Spider-Man. The spell goes wrong and pulls in people from other universes. As the sky splits open, Strange makes everyone forget Peter Parker to stop more arriving. Aunt May has died."];
+X.peter.story.splice(1,1,sp);
+THEORY.push(["Will Peter get the black suit?","Possibly","In the 1984 Secret Wars comic, Peter picks it up on Battleworld, and the next film borrows that title.","Not confirmed","Nothing from Marvel or Sony says it will happen."]);
+const u=n=>U.find(x=>x[0]===n);
+u("Earth-616")[3]+=" The comics once numbered the MCU Earth-199999, and Miguel O'Hara uses that number in Across the Spider-Verse.";
+u("Raimi universe")[1]="Earth-96283";u("Raimi universe")[2]="Tobey Maguire's Spider-Man films, beginning in 2002.";u("Raimi universe")[3]+=" Green Goblin, Doc Ock and Sandman crossed over from here.";
+u("Webb universe")[1]="Earth-120703";u("Webb universe")[2]="Andrew Garfield's Amazing Spider-Man films.";u("Webb universe")[3]+=" The Lizard and Electro crossed over from here.";
+u("What If worlds")[3]="Includes a zombie outbreak, a Party Thor who grew up an only child, and a world where Peggy takes the serum and becomes Captain Carter.";
+U.push(["Spider-Verse","Animated Spider-people","The animated films about Miles Morales.","A Spider-Society polices many universes and knows about the MCU's events. Any role in Doomsday or Secret Wars is unconfirmed.",["peter"]]);
+const al=(id,name,year,debut,art,hue,who,hook,curio,story,now,rel,comics,dd="no")=>add(id,name,year,debut,dd,art,hue,who,hook,curio,story,now,"Could they surface again in Secret Wars?",rel,comics);
+al("thanos","Thanos (both versions)",2012,"The Avengers (end scene)","rings",270,"A warlord from Titan who wanted to halve all life.","He won once. Then another version of him showed up.","Titan is also Saturn's largest moon, with lakes of liquid methane.",[["2018","Infinity War","Gathers the Stones and snaps."],["2019","Endgame","That Thanos destroys the Stones and is killed by Thor. A 2014 version travels forward and is wiped out by Tony."]],"Both are dead.",[["gamora","Daughter"],["nebula","Daughter"],["eros","Brother"]],"In the comics he carries a Deviant mutation, which explains his looks. Created in 1973.");
+al("gamora","Gamora (both versions)",2014,"Guardians of the Galaxy","claws",140,"Thanos's adopted daughter and a deadly fighter.","The one they loved is gone. The one who's here doesn't remember them.","Species adopt orphans of other species more often than you'd expect, including some primates.",[["2014","Guardians of the Galaxy","Turns on Thanos and joins the Guardians."],["2018","Infinity War","Thanos sacrifices her for the Soul Stone."],["2019–23","Endgame and Vol. 3","A younger Gamora from 2014 arrives, and goes her own way with the Ravagers."]],"The 2014 version is with the Ravagers.",[["nebula","Sister"],["starlord","Loved the original"],["thanos","Adoptive father"]],"Debuted in 1975.");
+al("drax","Drax",2014,"Guardians of the Galaxy","shards",190,"A powerful, very literal warrior who lost his family.","He came for revenge and found a family.","Some people with certain brain injuries struggle to understand metaphors.",[["2014","Guardians of the Galaxy","Seeks revenge and joins the team."],["2023","Vol. 3","Stays on Knowhere to look after rescued children."]],"On Knowhere.",[["mantis","Close friend"],["nebula","Teammate"]],"Debuted in 1973.");
+al("mantis","Mantis",2017,"Guardians of the Galaxy Vol. 2","moon",100,"An empath who can sense and change feelings by touch.","She can make a god fall asleep.","Real mantises can turn their heads to look behind them.",[["2017","Vol. 2","Leaves Ego and joins the Guardians."],["2022","Holiday Special","Reveals she is Peter's half-sister."],["2023","Vol. 3","Sets off to find herself."]],"Travelling.",[["starlord","Half-brother"],["ego","Father"],["drax","Close friend"]],"Debuted in 1973 in an Avengers story.");
+al("ego","Ego",2017,"Guardians of the Galaxy Vol. 2","orbit",320,"A Celestial, a living planet, and Peter Quill's father.","The dad he always wanted was a planet with a plan.","Rogue planets drift through the galaxy without any star.",[["2017","Vol. 2","Tries to remake the universe in his image and is destroyed."]],"Gone.",[["starlord","Son"],["mantis","Daughter"]],"First appeared in a 1966 Thor comic.");
+al("warlock","Adam Warlock",2023,"Guardians of the Galaxy Vol. 3","burst",44,"A powerful artificial being made by the Sovereign.","Born yesterday, strong enough to flatten the team.","Caterpillars largely rebuild their bodies inside the chrysalis.",[["2023","Vol. 3","Attacks the Guardians, then joins Rocket's new team."]],"With the new Guardians.",[["rocket","Captain"]],"Central to the 1990s Infinity Gauntlet story in the comics.");
+al("valkyrie","Valkyrie",2017,"Thor: Ragnarok","wings",300,"An Asgardian warrior who now leads New Asgard.","The last of her order ended up with the crown.","Old Norse poems describe valkyries choosing who falls in battle.",[["2017","Ragnarok","Returns to fight Hela."],["2019","Endgame","Thor names her king."],["2023","The Marvels","Takes in Skrull refugees."]],"Ruling New Asgard.",[["thor","Friend"]],"Based on Brunnhilde, from 1970.");
+al("hela","Hela",2017,"Thor: Ragnarok","shards",160,"Thor's older sister, the goddess of death.","The family secret broke his hammer.","The Norse goddess Hel gave her name to the realm of the dead.",[["2017","Ragnarok","Returns, destroys Mjolnir and seizes Asgard before Surtur's fire ends it."]],"Presumed dead.",[["thor","Brother"],["loki","Brother"]],"Debuted in 1964.");
+al("heimdall","Heimdall",2011,"Thor","eye",38,"The all-seeing guardian of Asgard's rainbow bridge.","He saw everything, and still stayed at his post.","A rainbow is a full circle; the ground usually hides the lower half.",[["2011–17","Thor films","Watches over the realms."],["2018","Infinity War","Sends Bruce to Earth and is killed by Thanos."]],"In Valhalla.",[["thor","Friend"]],"Debuted in 1962.");
+al("eros","Eros (Starfox)",2021,"Eternals (mid-credits)","orbit",20,"An Eternal and Thanos's brother, played by Harry Styles.","Nobody mentioned Thanos had a brother like this.","The name Eros comes from the Greek god of love.",[["2021","Eternals","Arrives to help the other Eternals."]],"Out in space.",[["thanos","Brother"]],"Known in the comics as Starfox.");
+al("gorr","Gorr the God Butcher",2022,"Thor: Love and Thunder","moon",0,"A grieving father who swore to kill the gods.","He prayed, nobody answered, so he picked up a sword.","The word 'theodicy' names the old puzzle of why a good god allows suffering.",[["2022","Love and Thunder","Wields the Necrosword, then uses his wish at Eternity to bring back his daughter, Love, and leaves her with Thor."]],"Dead.",[["thor","Foe turned trusting"]],"In the comics, his Necrosword was later tied to Knull, god of the symbiotes. The films haven't said so.");
+add("wonderman","Simon Williams and Trevor Slattery",2013,"Iron Man 3","no","cards",285,"An actor with hidden powers and the washed-up performer who befriends him.","The most famous Mandarin was an actor reading lines.","Actors have been playing villains for money since ancient theatre.",[["2013","Iron Man 3","Trevor poses as a fake Mandarin."],["2021","Shang-Chi","Trevor turns up as Wenwu's prisoner. Wenwu is the real power behind the legend."],["2026","Wonder Man","Simon and Trevor chase roles while Simon hides his powers."]],"In Hollywood.","Could an actor end up in a real war?",[["shang","Trevor helped him"],["tony","Fooled by the hoax"]],"Wonder Man debuted in 1964 and joined the Avengers.");
+X.starlord.who="A half-human, half-Celestial man taken from Earth as a boy, who became leader of the Guardians.";
+X.nebula.who="Thanos's adopted daughter, rebuilt with machine parts. Two versions met, and only one survived.";
+X.nebula.story.splice(1,1,["2019","Endgame","Helps win back the Stones and has to shoot her own 2014 self."]);
+IDEAS.push(["A new Guardians team","The Guardians' lineup has changed.","After Vol. 3, Rocket captains a new team including Groot, Adam Warlock, Kraglin, Cosmo and Phyla."],
+["Peoples of the cosmos","Gods, giants, elves and immortals.","Frost Giants are Loki's birth people. The Dark Elves tried to plunge the universe into darkness in The Dark World. Eternals are ageless protectors made by the Celestials, built to fight the Deviants."],
+["Monsters","Marvel has a horror corner too.","Werewolf by Night (2022) introduced a werewolf and the swamp creature Man-Thing. Neither is announced for Doomsday."],
+["The Necrosword","A weapon that kills gods.","Gorr wields it in Love and Thunder. Fun comic fact: it was later tied to Knull, god of the symbiotes."]);
+// One home per character
+const GROUPS={"Avengers":["steve","tony","natasha","thor","hulk","clint","sam","rhodey","scott","shang","marvel"],"Allies":["peggy","shehulk","monica","isaiah"],
+"New Avengers":["yelena","bucky","redguardian","ghost","usagent","sentry"],"Young Avengers":["kate","kamala","america","billy","skaar","riri"],"Wizards":["strange","wong","clea","wanda","agatha","ancient","death"],
+"Doom":["doom"],"Fantastic Four":["reed","sue","johnny","ben","surfer"],"X-Men":["xavier","magneto","cyclops","jean","gambit","wolverine","deadpool","beast","mystique","nightcrawler"],
+"Spider-Man and street":["peter","daredevil","wonderman","punisher","jessica","luke","ironfist","elektra"],"Wakanda and Talokan":["shuri","namor"],"Aliens":["starlord","rocket","nebula","gamora","thanos","drax","mantis","warlock","valkyrie","ego","eros","hela","heimdall","gorr"],"Androids":["vision","ultron"],"Multiverse":["loki","watcher"]};
+Object.entries(GROUPS).forEach(([g,ids])=>ids.forEach(i=>X[i].group=g));
+// Explainers hold the detail; the story steps stay short
+IDEAS.splice(IDEAS.findIndex(i=>i[0].startsWith("Androids")),1);
+ROAD.splice(ROAD.findIndex(s=>s[0]==="What if?"),1);
+ROAD.splice(ROAD.findIndex(s=>s[0]==="Two more universes"),1);
+ROAD.splice(ROAD.findIndex(s=>s[0]==="Kang the Conqueror"),1);
+ROAD.find(s=>s[0].startsWith("Loki"))[1]="Loki broke free of the TVA's single Sacred Timeline. He Who Remains, a variant of Kang, died, timelines branched, and Loki now holds them together as a great tree.";
+// Thor and Loki live elsewhere but also count as aliens
+const ALSO={Aliens:["thor","loki"]};
+const START=["steve","thor","sam","doom","reed","yelena","shang","xavier","magneto","loki","wanda","strange","peter"];
+const ORDER=["Avengers","New Avengers","Young Avengers","Fantastic Four","X-Men","Doom","Wizards","Aliens","Androids","Multiverse","Wakanda and Talokan","Spider-Man and street","Allies"];
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let spoil=false,view="characters",group="Start here",term="";
+const done=new Set(store.get("watched",[]));
+const nm=o=>(!spoil&&o.safe)||o.name;
+const hk=o=>(!spoil&&o.safeHook)||o.hook;
+
+// Original generative art: one motif per character, drawn from simple geometry
+function art(o){
+ const h=o.hue,l=`hsl(${(h+35)%360} 90% 72%)`;let seed=[...o.id].reduce((a,ch)=>a*31+ch.charCodeAt(0)>>>0,7);
+ const r=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+ let s="";for(let i=0;i<45;i++)s+=`<circle cx="${r()*300}" cy="${r()*160}" r="${r()*1.5}" fill="#fff" opacity="${.2+r()*.6}"/>`;
+ const P=(d,w=3,op=1)=>s+=`<path d="${d}" fill="none" stroke="${l}" stroke-width="${w}" opacity="${op}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const E=(x,y,a,b,rot=0,op=.9,w=2)=>s+=`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${rot} ${x} ${y})" fill="none" stroke="${l}" stroke-width="${w}" opacity="${op}"/>`;
+ const ray=(n,a,b)=>{for(let i=0;i<n;i++){const t=i/n*6.283,e=b*(.6+r()*.4);P(`M${150+Math.cos(t)*a} ${80+Math.sin(t)*a}L${150+Math.cos(t)*e} ${80+Math.sin(t)*e}`,2.5)}};
+ switch(o.art){
+ case"rings":for(let i=0;i<5;i++)E(120+i*15,80,26+i*7,26+i*7,0,1-i*.15);break;
+ case"bolt":P("M180 8L135 74H172L118 152",8);P("M135 74L96 102L108 110L78 140",2,.6);P("M172 74L206 100L196 108L224 128",2,.6);break;
+ case"branch":(function g(x,y,a,len,d){if(!d)return;const X2=x+Math.cos(a)*len,Y=y+Math.sin(a)*len;P(`M${x} ${y}L${X2} ${Y}`,d*.8,.4+d*.1);g(X2,Y,a-.4-r()*.25,len*.76,d-1);g(X2,Y,a+.4+r()*.25,len*.76,d-1)})(150,160,-1.571,46,6);break;
+ case"wings":for(let i=0;i<7;i++){P(`M146 ${90+i*7}Q${100-i*4} ${20+i*9} ${40+i*10} ${30+i*14}`,3,1-i*.1);P(`M154 ${90+i*7}Q${200+i*4} ${20+i*9} ${260-i*10} ${30+i*14}`,3,1-i*.1)}break;
+ case"gear":for(let i=0;i<9;i++)P(`M${70+i*20} 20v${30+r()*40}l${12-r()*24} 20v${30+r()*30}`,4,.5+r()*.5);break;
+ case"hourglass":for(let i=0;i<11;i++){P(`M${90+i*6} 18L${210-i*6} 142`,1.5,.7)}P("M90 18H156M144 142H210",5);break;
+ case"burst":ray(36,16,95);E(150,80,12,12);break;
+ case"web":for(let i=0;i<12;i++){const t=i/12*6.283;P(`M150 80l${Math.cos(t)*190} ${Math.sin(t)*190}`,1,.7)}for(let k=1;k<6;k++){let d="";for(let i=0;i<=12;i++){const t=i/12*6.283,m=k*22;d+=(i?"Q"+(150+Math.cos(t-.26)*m*.82)+" "+(80+Math.sin(t-.26)*m*.82)+" ":"M")+(150+Math.cos(t)*m)+" "+(80+Math.sin(t)*m)}P(d,1.5)}break;
+ case"shards":for(let i=0;i<14;i++){const x=40+r()*220,y=10+r()*130;P(`M${x} ${y}l${r()*40-20} ${r()*40}l${r()*40-30} ${-r()*20}Z`,2,.4+r()*.6)}break;
+ case"orbit":E(150,80,100,32,0);E(150,80,100,32,60);E(150,80,100,32,120);E(150,80,10,10,0,1,6);break;
+ case"hex":for(let i=0;i<16;i++){const x=60+r()*180,y=20+r()*120,m=8+r()*20;P(`M${x} ${y-m}l${m*.87} ${m*.5}v${m}l${-m*.87} ${m*.5}l${-m*.87} ${-m*.5}v${-m}Z`,2,.3+r()*.7)}break;
+ case"eye":P("M60 80Q150 5 240 80Q150 155 60 80Z",3);E(150,80,30,30);E(150,80,9,9,0,1,8);ray(20,70,100);break;
+ case"moon":s+=`<circle cx="150" cy="80" r="52" fill="${l}"/><circle cx="172" cy="68" r="48" fill="hsl(${h} 55% 20%)"/>`;break;
+ case"claws":P("M100 20Q150 80 130 145",7);P("M145 15Q195 80 175 140",7);P("M190 20Q240 75 220 135",7);break;
+ case"arrow":for(let i=0;i<6;i++){const y=24+i*22,x=40+r()*80;P(`M${x} ${y}h${120+r()*40}l-12 -8m12 8l-12 8`,2.5,.5+r()*.5)}break;
+ case"cards":for(let i=-3;i<=3;i++)s+=`<rect x="128" y="35" width="44" height="68" rx="5" transform="rotate(${i*17} 150 150)" fill="hsl(${h} 55% 24%)" stroke="${l}" stroke-width="2"/>`;break;
+ }
+ return `<svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="160" fill="hsl(${h} 55% 20%)"/>${s}</svg>`;
+}
+const status={yes:"Seen or announced for Doomsday",maybe:"Doomsday role unclear",no:"Background, not announced"};
+const short={yes:"In Doomsday",maybe:"Unclear",no:"Background"};
+const chip=id=>`<button class="chip" data-c="${id}">${nm(X[id])}</button>`;
+
+function sheet(o){
+ const hid=`<div class="hidden">Story, family and current whereabouts are hidden. <button data-spoil>Show spoilers</button></div>`;
+ const secret=`<h3>From the comics</h3><p>${o.comics}</p>`;
+ $("#dlg").innerHTML=`<div class="hero">${art(o)}</div><div class="body">
+ <div class="row" style="justify-content:space-between;align-items:start"><div><h2>${nm(o)}</h2><div class="mono">On screen since ${o.year} (${new Date().getFullYear()-o.year} years). First seen in ${o.debut}</div></div><button data-close>Close</button></div>
+ <p class="hook">${hk(o)}</p><p>${o.who}</p>
+ <div><h3>Curiosity file</h3><p>${o.curio}</p></div>
+ ${spoil?`<div class="tag ${o.dd}">${status[o.dd]}</div>
+ <div><h3>Story so far</h3><ol class="tape">${o.story.map(s=>`<li><div class="mono">${s[0]} · ${s[1]}</div>${s[2]}</li>`).join("")}</ol></div>
+ <div><h3>Where we left them</h3><p>${o.now}</p></div>
+ <div><h3>Question going in</h3><p class="q">${o.q}</p></div>
+ <div><h3>Family and connections</h3><div class="row">${o.rel.map(([id,t])=>id?`<button class="chip" data-c="${id}">${nm(X[id])}: ${t}</button>`:`<span class="chip hidden">${t}</span>`).join("")}</div></div>
+ <div>${secret}</div>`:hid}</div>`;
+}
+function open(id){sheet(X[id]);const d=$("#dlg");if(!d.open)d.showModal();d.scrollTop=0;$("#dlg [data-close]").focus({preventScroll:true})}
+
+function cards(){
+ const t=term.toLowerCase();
+ const list=C.filter(o=>(group==="All"||(group==="Start here"&&(t||START.includes(o.id)))||o.group===group||(ALSO[group]||[]).includes(o.id))&&(nm(o)+" "+o.who+(spoil?JSON.stringify(o.story):"")).toLowerCase().includes(t));
+ $("#grid").innerHTML=list.map(o=>`<button class="card" data-c="${o.id}">${art(o)}<div><span class="tag ${spoil?o.dd:""}">${spoil?short[o.dd]+" · ":""}${o.group}</span><h3>${nm(o)}</h3><span>${hk(o)}</span></div></button>`).join("")||`<p>No one matches that search. Try a name like Thor.</p>`;
+}
+function render(){
+ document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));
+ const m=$("#main");
+ const gate=`<div class="hidden">Hidden while spoilers are off. <button data-spoil>Show spoilers</button></div>`;
+ if(view==="ideas"){
+  m.innerHTML=`<h2>Explainers</h2><div class="grid">${IDEAS.map(i=>`<section class="uni"><h3>${i[0]}</h3><p>${i[1]}</p>${spoil?`<p>${i[2]}</p>`:""}</section>`).join("")}</div><h2 style="margin-top:32px">Which universe is which?</h2><div class="grid">${U.map(u=>`<section class="uni"><span class="tag">${u[1]}</span><h3>${u[0]}</h3><p>${u[2]}</p>${spoil?`<p>${u[3]}</p><div class="row">${u[4].map(chip).join("")}</div>`:""}</section>`).join("")}</div>`+(spoil?"":gate);
+ }else if(view==="wars"){
+  m.innerHTML=`<h2>Two comics called Secret Wars</h2><p>Background for the next film. The films may tell it very differently.</p><div class="grid">${WARS.map(w=>`<section class="uni"><span class="tag">${w[0]} · ${w[2]}</span><h3>${w[1]}</h3><p>${w[3]}</p>${spoil?`<p>${w[4]}</p>`:""}</section>`).join("")}</div>`+(spoil?`<h3 style="margin:24px 0 8px">Players to watch (our guesses)</h3><div class="row">${KEY.map(([id,t])=>`<button class="chip" data-c="${id}">${nm(X[id])}: ${t}</button>`).join("")}</div>`:gate);
+ }else if(view==="road"||view==="theories"){
+  const head=view==="road"?`<h2>The road to Doomsday</h2><p>The whole story in ${ROAD.length} steps.</p>`:`<h2>Theories</h2><p>These are fan readings, not confirmed facts.</p>`;
+  m.innerHTML=head+(!spoil?`<div class="hidden">This page is all spoilers. <button data-spoil>Show spoilers</button></div>`:view==="road"
+   ?`<ol class="tape road">${ROAD.map((s,i)=>`<li><div class="mono">Step ${i+1} · ${s[4]}</div><h3>${s[0]}</h3><p>${s[1]}</p><p class="q">${s[2]}</p><div class="row">${s[3].map(chip).join("")}</div></li>`).join("")}</ol>`
+   :`<div class="grid">${THEORY.map(t=>`<section class="uni"><h3>${t[0]}</h3><p><b>${t[1]}.</b> ${t[2]}</p><p><b>${t[3]}.</b> ${t[4]}</p></section>`).join("")}</div>`);
+ }else if(view==="watch"){
+  const sec=(k,t)=>`<h3 style="margin-top:20px">${t}</h3>`+ROUTE.map((w,i)=>w[2]!==k?"":`<label><input type="checkbox" id="w${i}" data-w="${w[0]}" ${done.has(w[0])?"checked":""}><span><b>${w[0]}</b>${spoil?`<br><span style="color:var(--mute)">${w[1]}</span>`:""}</span></label>`).join("");
+  m.innerHTML=`<div class="watch"><h2>Your route to Doomsday</h2><p class="mono" id="prog"></p>${sec("core","Short on time: start here")}${sec("more","Got more evenings")}<p>This is a suggested route, not Marvel's official list. Checks are saved in this browser.</p></div>`;prog();
+ }else{
+  const gs=["Start here","All",...ORDER];
+  m.innerHTML=`<input type="search" id="find" aria-label="Search characters" placeholder="Search characters" value="${term.replace(/"/g,"&quot;")}"><div class="row" style="margin-top:12px">${gs.map(g=>`<button class="chip" data-g="${g}" aria-pressed="${g===group}">${g}</button>`).join("")}</div><div class="grid" id="grid"></div>`;
+  cards();
+ }
+}
+function prog(){const p=$("#prog");if(p)p.textContent=`${ROUTE.filter(w=>done.has(w[0])).length} of ${ROUTE.length} watched`}
+function setSpoil(v){spoil=v;$("#spoil").checked=v;render()}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(e.target===$("#dlg"))return $("#dlg").close();if(!b)return;
+ if(b.dataset.c)open(b.dataset.c);
+ else if(b.dataset.v){view=b.dataset.v;render()}
+ else if(b.dataset.g){group=b.dataset.g;render()}
+ else if("close"in b.dataset)$("#dlg").close();
+ else if("spoil"in b.dataset){const id=b.closest("#dlg")?$("#dlg h2").textContent:"";const o=C.find(o=>nm(o)===id);setSpoil(true);if(o)open(o.id)}
+});
+document.addEventListener("input",e=>{if(e.target.id==="find"){term=e.target.value;cards()}});
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="spoil")setSpoil(t.checked);if(t.dataset.w){t.checked?done.add(t.dataset.w):done.delete(t.dataset.w);store.set("watched",[...done]);prog()}});
+(function(){const left=(d)=>Math.ceil((d-new Date())/864e5),a=left(new Date(2026,11,18)),b=left(new Date(2027,11,17));
+$("#count").innerHTML=a>0?`<b>${a}</b>days to Doomsday`:b>0?`<b>${b}</b>days to Secret Wars`:`The saga's finale is out`;if(a<=0)$("header p").textContent="Doomsday is out. This guide covers the story up to its release, so some of it may now be out of date."})();
+render();
+</script>
